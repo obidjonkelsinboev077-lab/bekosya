@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Днем Рождения ❤️</title>
+<style>
+  * { box-sizing: border-box; }
+  
+  :root {
+    --rose: #e8638c;
+    --rose-deep: #c23e6b;
+    --blush: #ffd9e4;
+    --cream: #fff5f7;
+    --ink: #3a2230;
+    --gold: #e6a84b;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: "Georgia", "Times New Roman", serif;
+    color: var(--ink);
+    background: linear-gradient(160deg, #fff5f7 0%, #ffe3ec 45%, #ffd0e0 100%);
+    overflow-x: hidden;
+  }
+
+  .screen {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 20px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: fadeIn 0.8s ease;
+    position: relative;
+  }
+
+  .screen.active { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Particles */
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .particle {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0.6;
+    animation: float linear infinite;
+  }
+
+  @keyframes float {
+    to { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ===== SCREEN 1: ENVELOPE ===== */
+  #screen1 {
+    background: radial-gradient(1200px 600px at 50% -10%, #ffe6ee 0%, transparent 60%), linear-gradient(160deg, #fff5f7 0%, #ffe3ec 45%, #ffd0e0 100%);
+    z-index: 1;
+  }
+
+  .envelope-container {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    max-width: 90vw;
+    margin: 0 auto;
+  }
+
+  .envelope {
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(194, 62, 107, 0.3);
+    position: relative;
+    transition: transform 0.3s ease;
+    overflow: hidden;
+  }
+
+  .envelope.opening {
+    animation: openEnvelope 1s ease forwards;
+  }
+
+  @keyframes openEnvelope {
+    0% { transform: rotateX(0deg); }
+    50% { transform: rotateX(45deg); }
+    100% { transform: rotateX(90deg) translateY(40px); opacity: 0; }
+  }
+
+  .envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+  }
+
+  .envelope-body {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+  }
+
+  .envelope-text {
+    font-size: clamp(16px, 4vw, 20px);
+    color: var(--rose-deep);
+    font-weight: bold;
+    line-height: 1.4;
+  }
+
+  .envelope-hint {
+    margin-top: 40px;
+    font-size: 14px;
+    color: var(--rose-deep);
+    min-height: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .envelope-hint.show { opacity: 1; }
+
+  .btn-envelope {
+    margin-top: 40px;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(194, 62, 107, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+  }
+
+  .btn-envelope:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 14px 30px rgba(194, 62, 107, 0.45); }
+
+  /* ===== SCREEN 2: ERROR 404 ===== */
+  #screen2 {
+    background: radial-gradient(1200px 600px at 50% -10%, #ffe6ee 0%, transparent 60%), linear-gradient(160deg, #fff5f7 0%, #ffe3ec 45%, #ffd0e0 100%);
+  }
+
+  .error-box {
+    background: rgba(232, 99, 140, 0.1);
+    border: 2px solid var(--rose);
+    border-radius: 16px;
+    padding: 40px 30px;
+    max-width: 500px;
+    width: 90%;
+    backdrop-filter: blur(10px);
+  }
+
+  .error-code {
+    font-size: clamp(48px, 12vw, 72px);
+    font-weight: bold;
+    color: var(--rose-deep);
+    margin: 0 0 20px;
+    font-family: "Courier New", monospace;
+  }
+
+  .error-text {
+    font-size: clamp(14px, 3.5vw, 18px);
+    line-height: 1.8;
+    color: var(--ink);
+    margin-bottom: 30px;
+  }
+
+  .btn-continue {
+    padding: 14px 32px;
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(194, 62, 107, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+  }
+
+  .btn-continue:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 14px 30px rgba(194, 62, 107, 0.45); }
+
+  /* ===== SCREEN 3: BIRTHDAY MESSAGE ===== */
+  #screen3 {
+    background: radial-gradient(1200px 600px at 50% -10%, #ffe6ee 0%, transparent 60%), linear-gradient(160deg, #fff5f7 0%, #ffe3ec 45%, #ffd0e0 100%);
+  }
+
+  .message-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(226, 62, 107, 0.18);
+    border-radius: 24px;
+    padding: clamp(25px, 5vw, 40px);
+    max-width: 600px;
+    width: 90%;
+    box-shadow: 0 18px 40px rgba(194, 62, 107, 0.15);
+  }
+
+  .message-text {
+    font-size: clamp(16px, 4vw, 18px);
+    line-height: 1.8;
+    color: var(--ink);
+    margin-bottom: 30px;
+    text-align: left;
+  }
+
+  .btn-message {
+    width: 100%;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(194, 62, 107, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+  }
+
+  .btn-message:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 14px 30px rgba(194, 62, 107, 0.45); }
+
+  /* ===== SCREEN 4: PHOTO GALLERY ===== */
+  #screen4 {
+    background: radial-gradient(1200px 600px at 50% -10%, #ffe6ee 0%, transparent 60%), linear-gradient(160deg, #fff5f7 0%, #ffe3ec 45%, #ffd0e0 100%);
+  }
+
+  .gallery-section {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+  }
+
+  .gallery-title {
+    font-size: clamp(24px, 6vw, 36px);
+    color: var(--rose-deep);
+    margin-bottom: 30px;
+    font-weight: bold;
+  }
+
+  .gallery {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    perspective: 1000px;
+    margin-bottom: 20px;
+  }
+
+  .polaroid {
+    position: absolute;
+    width: 280px;
+    max-width: 90vw;
+    background: #fff;
+    padding: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    transform: rotate(-2deg) translateX(-50%);
+    left: 50%;
+    opacity: 0;
+    transition: all 0.6s ease;
+  }
+
+  .polaroid.active {
+    opacity: 1;
+    z-index: 10;
+    transform: rotate(0deg) translateX(-50%);
+  }
+
+  .polaroid.prev { transform: rotate(-8deg) translateX(-50%) translateY(-20px); opacity: 0; }
+  .polaroid.next { transform: rotate(8deg) translateX(-50%) translateY(20px); opacity: 0; }
+
+  .polaroid-image {
+    width: 100%;
+    height: 260px;
+    background: linear-gradient(135deg, var(--blush), var(--rose));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 14px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .polaroid-image img { width: 100%; height: 100%; object-fit: cover; }
+
+  .polaroid-text {
+    padding: 10px 0;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink);
+    font-style: italic;
+  }
+
+  .gallery-nav {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .nav-btn {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: transform 0.15s ease;
+  }
+
+  .nav-btn:hover { transform: scale(1.1); }
+
+  .gallery-dots {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blush);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .dot.active { background: var(--rose-deep); transform: scale(1.3); }
+
+  /* ===== SCREEN 5: FINALE ===== */
+  #screen5 {
+    background: radial-gradient(1200px 600px at 50% -10%, #ffe6ee 0%, transparent 60%), linear-gradient(160deg, #fff5f7 0%, #ffe3ec 45%, #ffd0e0 100%);
+  }
+
+  .finale-text {
+    font-size: clamp(36px, 10vw, 60px);
+    font-weight: bold;
+    color: var(--rose-deep);
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .finale-subtitle {
+    font-size: clamp(20px, 6vw, 28px);
+    color: var(--rose);
+    margin-bottom: 40px;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .btn-finale {
+    padding: 14px 32px;
+    border: 2px solid var(--rose);
+    background: #fff;
+    color: var(--rose-deep);
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+  }
+
+  .btn-finale:hover { transform: scale(1.05); }
+
+  .btn-yes {
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color: #fff;
+    border-color: var(--rose-deep);
+    box-shadow: 0 10px 24px rgba(194, 62, 107, 0.35);
+  }
+
+  .btn-no { position: fixed; z-index: 50; }
+  .btn-no.runaway { transition: left 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+  .success-message {
+    display: none;
+    position: fixed;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--rose-deep);
+    animation: successPop 0.6s ease;
+  }
+
+  .success-message.show { display: flex; }
+
+  @keyframes successPop {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: var(--rose);
+    pointer-events: none;
+    z-index: 99;
+    animation: confettiFall 3s linear forwards;
+  }
+
+  @keyframes confettiFall {
+    to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Media queries for mobile */
+  @media (max-width: 600px) {
+    .screen { padding: 20px 15px; }
+    .envelope-container { width: 240px; height: 155px; }
+    .envelope-text { font-size: 16px; }
+    .btn-envelope { padding: 12px 24px; font-size: 14px; }
+    .error-box { padding: 30px 20px; }
+    .error-code { font-size: 48px; }
+    .message-card { padding: 20px; }
+    .btn-group { gap: 10px; }
+    .btn-finale { padding: 12px 24px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<!-- SCREEN 1: ENVELOPE -->
+<div class="screen active" id="screen1">
+  <h1 style="font-size: clamp(24px, 6vw, 36px); color: var(--rose-deep); margin-bottom: 40px;">Для Bekosya ❤️</h1>
+  <div class="envelope-container">
+    <div class="envelope" id="envelope">
+      <div class="envelope-flap"></div>
+      <div class="envelope-body">
+        <div class="envelope-text">Для самой<br>особенной<br>Bekosya ❤️</div>
+      </div>
+    </div>
+  </div>
+  <div class="envelope-hint" id="hint"></div>
+  <button class="btn-envelope" id="btnEnvelope">Распаковать</button>
+</div>
+
+<!-- SCREEN 2: ERROR 404 -->
+<div class="screen" id="screen2">
+  <div class="error-box">
+    <div class="error-code">Ошибка 404</div>
+    <div class="error-text">
+      Агент сказал передать агентику.<br><br>
+      Он сказал, что совершил ошибку.<br><br>
+      Ошибку, о которой искренне жалеет.<br><br>
+      Иногда люди делают глупости, не думая о последствиях.<br><br>
+      И иногда осознание приходит слишком поздно.<br><br>
+      Но если ты сейчас читаешь это сообщение, значит он очень хотел, чтобы ты узнала одну важную вещь…
+    </div>
+    <button class="btn-continue" onclick="toScreen(3)">Продолжить</button>
+  </div>
+</div>
+
+<!-- SCREEN 3: BIRTHDAY MESSAGE -->
+<div class="screen" id="screen3">
+  <div class="message-card">
+    <div class="message-text">
+      С Днем Рождения! 🎂<br><br>
+
+      Ты знаешь, есть люди, которые приходят в нашу жизнь и становятся чем-то по-настоящему важным. Ты — именно такая. Когда я думаю о тебе, я вспоминаю не просто встречи и разговоры. Я вспоминаю твою улыбку, которая может подарить свет в самый серый день. Я помню, как ты всегда есть, когда нужна поддержка, когда хочется просто поговорить о жизни.<br><br>
+
+      Наше общение стало частью моей жизни. Ты стала важным человеком для меня. И каждый момент, проведённый рядом с тобой — это то, чем я по-настоящему дорожу.<br><br>
+
+      Но я тоже человек, и я несколько раз сглупил. Совершил ошибки, о которых искренне жалею. Не буду придумывать оправданий — я просто понимаю, что поступил не так, как нужно. И если сейчас тебе сложно доверять, то я это полностью понимаю и уважаю.<br><br>
+
+      Независимо от того, что ты чувствуешь ко мне, я всегда буду рад твоим успехам и счастью. Ты заслуживаешь только лучшего.<br><br>
+
+      Я желаю тебе в этот день улыбнуться, почувствовать себя особенной, здоровья, силы и мечтаний, которые сбываются. Пусть рядом с тобой будут люди, которые тебя ценят.<br><br>
+
+      С Днем Рождения. 💕
+    </div>
+    <button class="btn-message" onclick="toScreen(4)">Посмотреть воспоминания</button>
+  </div>
+</div>
+
+<!-- SCREEN 4: PHOTO GALLERY -->
+<div class="screen" id="screen4">
+  <div class="gallery-section">
+    <h2 class="gallery-title">Воспоминания 📸</h2>
+    <div class="gallery" id="gallery"></div>
+    <div class="gallery-nav">
+      <button class="nav-btn" onclick="prevPhoto()">← Назад</button>
+      <button class="nav-btn" onclick="nextPhoto()">Вперед →</button>
+    </div>
+    <div class="gallery-dots" id="dots"></div>
+    <button class="btn-message" onclick="toScreen(5)" style="margin-top: 30px; width: 100%;">К финалу ❤️</button>
+  </div>
+</div>
+
+<!-- SCREEN 5: FINALE -->
+<div class="screen" id="screen5">
+  <div class="finale-text">Прости меня.</div>
+  <div class="finale-subtitle">И с Днем Рождения ❤️</div>
+  <div class="btn-group">
+    <button class="btn-finale btn-yes" onclick="forgiven()">Простила ❤️</button>
+    <button class="btn-finale btn-no" id="btnNo">Не прощу 😒</button>
+  </div>
+  <div class="success-message" id="success">Спасибо ❤️</div>
+</div>
+
+<script>
+  /* ===== PHOTOS ARRAY ===== */
+  const photos = [
+    { text: "Моё любимое воспоминание 💕", url: "photo1.jpg" },
+    { text: "День рождения ✨", url: "photo2.jpg" },
+    { text: "Вместе 🎉", url: "photo3.jpg" },
+    { text: "На улице 🌍", url: "photo4.jpg" },
+    { text: "В кафе ☕", url: "photo5.jpg" },
+  ];
+
+  let currentPhotoIndex = 0;
+  let envelopeClicks = 0;
+
+  /* ===== SCREEN NAVIGATION ===== */
+  function toScreen(screenNum) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen' + screenNum).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  /* ===== PARTICLES ===== */
+  function createParticles() {
+    const container = document.getElementById('particles');
+    const hearts = ['❤️', '💕', '💖', '✨'];
+    for (let i = 0; i < 15; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (6 + Math.random() * 8) + 's';
+      p.style.animationDelay = Math.random() * 8 + 's';
+      container.appendChild(p);
+    }
+  }
+
+  /* ===== ENVELOPE ===== */
+  document.getElementById('btnEnvelope').addEventListener('click', function() {
+    envelopeClicks++;
+    const hint = document.getElementById('hint');
+    const envelope = document.getElementById('envelope');
+
+    if (envelopeClicks === 1) {
+      hint.textContent = 'Почти получилось…';
+      hint.classList.add('show');
+    } else if (envelopeClicks === 2) {
+      hint.textContent = 'Еще один раз…';
+    } else if (envelopeClicks === 3) {
+      envelope.classList.add('opening');
+      setTimeout(() => toScreen(2), 800);
+    }
+  });
+
+  /* ===== GALLERY ===== */
+  function initGallery() {
+    const gallery = document.getElementById('gallery');
+    const dots = document.getElementById('dots');
+
+    photos.forEach((photo, idx) => {
+      const polaroid = document.createElement('div');
+      polaroid.className = 'polaroid';
+      if (idx === 0) polaroid.classList.add('active');
+      polaroid.innerHTML = `
+        <div class="polaroid-image">
+          <img src="${photo.url || ''}" alt="${photo.text}" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="polaroid-text">${photo.text}</div>
+      `;
+      gallery.appendChild(polaroid);
+
+      const dot = document.createElement('div');
+      dot.className = 'dot';
+      if (idx === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToPhoto(idx));
+      dots.appendChild(dot);
+    });
+  }
+
+  function updateGallery() {
+    const polaroids = document.querySelectorAll('.polaroid');
+    const dots = document.querySelectorAll('.dot');
+
+    polaroids.forEach((p, idx) => {
+      p.classList.remove('active', 'prev', 'next');
+      if (idx === currentPhotoIndex) p.classList.add('active');
+      else if (idx < currentPhotoIndex) p.classList.add('prev');
+      else p.classList.add('next');
+    });
+
+    dots.forEach((d, idx) => {
+      d.classList.toggle('active', idx === currentPhotoIndex);
+    });
+  }
+
+  function nextPhoto() {
+    currentPhotoIndex = (currentPhotoIndex + 1) % photos.length;
+    updateGallery();
+  }
+
+  function prevPhoto() {
+    currentPhotoIndex = (currentPhotoIndex - 1 + photos.length) % photos.length;
+    updateGallery();
+  }
+
+  function goToPhoto(idx) {
+    currentPhotoIndex = idx;
+    updateGallery();
+  }
+
+  /* ===== RUNAWAY BUTTON ===== */
+  const btnNo = document.getElementById('btnNo');
+
+  function dodgeButton() {
+    if (!btnNo.classList.contains('runaway')) {
+      const r = btnNo.getBoundingClientRect();
+      btnNo.style.left = r.left + 'px';
+      btnNo.style.top = r.top + 'px';
+      btnNo.classList.add('runaway');
+      void btnNo.offsetWidth;
+    }
+
+    const bw = btnNo.offsetWidth;
+    const bh = btnNo.offsetHeight;
+    const maxX = window.innerWidth - bw - 16;
+    const maxY = window.innerHeight - bh - 16;
+    const x = Math.max(16, Math.random() * maxX);
+    const y = Math.max(16, Math.random() * maxY);
+
+    btnNo.style.left = x + 'px';
+    btnNo.style.top = y + 'px';
+  }
+
+  btnNo.addEventListener('mouseover', dodgeButton);
+  btnNo.addEventListener('touchstart', (e) => { e.preventDefault(); dodgeButton(); }, { passive: false });
+  btnNo.addEventListener('click', (e) => { e.preventDefault(); dodgeButton(); });
+
+  /* ===== FORGIVEN ===== */
+  function forgiven() {
+    createConfetti();
+    const success = document.getElementById('success');
+    success.classList.add('show');
+  }
+
+  function createConfetti() {
+    for (let i = 0; i < 50; i++) {
+      const conf = document.createElement('div');
+      conf.className = 'confetti';
+      conf.style.left = Math.random() * 100 + 'vw';
+      conf.style.top = '-10px';
+      conf.style.background = ['var(--rose)', '#ffd9e4', '#e6a84b'][Math.floor(Math.random() * 3)];
+      conf.style.animationDelay = (Math.random() * 0.5) + 's';
+      document.body.appendChild(conf);
+      setTimeout(() => conf.remove(), 3000);
+    }
+  }
+
+  /* ===== INIT ===== */
+  createParticles();
+  initGallery();
+</script>
+
+</body>
+</html>
